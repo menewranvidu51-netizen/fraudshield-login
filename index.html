@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield AI - Telecom Data Fraud Detection Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #040814;
+            background-image: url('bg.png'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="text-slate-200 min-h-screen flex items-center justify-center p-4 md:p-12 relative overflow-x-hidden">
+
+    <div class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 bg-black/20 rounded-3xl p-6 shadow-2xl shadow-blue-950/30">
+        
+        <div class="lg:col-span-5 flex flex-col justify-between min-h-[82vh] py-4 relative bg-transparent">
+            
+            <div>
+                <div class="text-2xl font-bold tracking-wider text-white mb-10 select-none">
+                    <span class="text-white">SLT</span><span class="text-[#00df9a]">MOBITEL</span>
+                    <div class="text-[9px] text-slate-400 font-light uppercase tracking-[0.25em] -mt-1">The Connection</div>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-2">
+                    FraudShield <span class="text-[#00df9a] drop-shadow-[0_0_15px_rgba(0,223,154,0.3)]">AI</span>
+                </h1>
+                <p class="text-slate-400 text-base md:text-lg font-light mb-14 tracking-wide">Telecom Data Fraud Detection Dashboard</p>
+
+                <div class="space-y-7 pl-1">
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-700/60 transition-colors">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs text-[#00df9a]"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">AI-Powered Detection</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-700/60 transition-colors">
+                            <i class="fa-solid fa-chart-line text-xs text-blue-400"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Real-time Monitoring</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-700/60 transition-colors">
+                            <i class="fa-solid fa-layer-group text-xs text-blue-400"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Advanced Analytics</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-700/60 transition-colors">
+                            <i class="fa-solid fa-shield-halved text-xs text-[#00df9a]"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Revenue Protection</span>
+                    </div>
+                    <div class="flex items-center space-x-4 group cursor-pointer">
+                        <div class="w-7 h-7 rounded-lg flex items-center justify-center border border-slate-700/60 transition-colors">
+                            <i class="fa-solid fa-magnifying-glass-shield text-xs text-blue-400"></i>
+                        </div>
+                        <span class="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">Fraud Investigation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-500 tracking-wide mt-12 lg:mt-0 select-none">
+                &copy; 2025 SLT-Mobitel. All rights reserved.
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 w-full max-w-xl justify-self-center lg:justify-self-end relative">
+            
+            <div class="absolute -inset-1 bg-gradient-to-r from-blue-600/10 to-emerald-600/5 rounded-2xl blur-xl opacity-30"></div>
+            
+            <div class="relative bg-slate-950/20 border border-slate-800/60 rounded-2xl p-8 md:p-12 shadow-2xl backdrop-blur-3xl shadow-blue-950/40">
+                
+                <div class="text-center mb-9 select-none">
+                    <h2 class="text-3xl font-semibold text-white tracking-wide mb-1.5">Welcome Back</h2>
+                    <p class="text-xs md:text-sm text-slate-400 font-light">Please sign in to your account</p>
+                </div>
+
+                <form id="loginForm" class="space-y-5">
+                    
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 select-none">Employee ID / Email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500">
+                                <i class="fa-regular fa-user text-sm"></i>
+                            </span>
+                            <input id="userId" type="text" autocomplete="username" required placeholder="Enter admin or email" 
+                                class="w-full bg-slate-900/40 border border-slate-700/60 rounded-xl pl-11 pr-4 py-3.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 select-none">Password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500">
+                                <i class="fa-solid fa-lock text-sm"></i>
+                            </span>
+                            <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password" 
+                                class="w-full bg-slate-900/40 border border-slate-700/60 rounded-xl pl-11 pr-11 py-3.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500/80 focus:ring-1 focus:ring-blue-500/30 transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <span id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-500 cursor-pointer hover:text-slate-300 transition-colors">
+                                <i class="fa-regular fa-eye text-sm"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2 select-none">Select Role</label>
+                        
+                        <div id="role-container" class="grid grid-cols-2 gap-2 p-1.5 bg-slate-900/40 border border-slate-700/60 rounded-xl">
+                            <button type="button" data-role="Admin" class="role-btn text-xs px-3 py-2.5 rounded-lg bg-blue-950/60 text-blue-400 border border-blue-700/60 flex items-center justify-center space-x-2 font-medium shadow-inner transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-user-shield text-[10px]"></i> <span>Admin</span>
+                            </button>
+                            <button type="button" data-role="Fraud Analyst" class="role-btn text-xs px-3 py-2.5 rounded-lg text-slate-400 border border-transparent hover:text-slate-200 hover:bg-slate-900/60 transition-all flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-user-ninja text-[10px]"></i> <span>Fraud Analyst</span>
+                            </button>
+                            <button type="button" data-role="NOC Analyst" class="role-btn text-xs px-3 py-2.5 rounded-lg text-slate-400 border border-transparent hover:text-slate-200 hover:bg-slate-900/60 transition-all flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-terminal text-[10px]"></i> <span>NOC Analyst</span>
+                            </button>
+                            <button type="button" data-role="Security" class="role-btn text-xs px-3 py-2.5 rounded-lg text-slate-400 border border-transparent hover:text-slate-200 hover:bg-slate-800/60 transition-all flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-shield text-[10px]"></i> <span>Security</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs pt-1 select-none">
+                        <label class="flex items-center space-x-2.5 text-slate-500 cursor-pointer group">
+                            <input type="checkbox" class="rounded border-slate-700/60 bg-slate-900 text-blue-600 focus:ring-0 focus:ring-offset-0 w-4 h-4 transition-all">
+                            <span class="group-hover:text-slate-400 transition-colors">Remember me</span>
+                        </label>
+                        <a href="#" class="text-blue-600 hover:text-blue-500 hover:underline transition-colors font-medium">Forgot Password?</a>
+                    </div>
+
+                    <div class="space-y-4 pt-3">
+                        <button id="signInBtn" type="submit" class="w-full bg-blue-700 hover:bg-blue-600 text-white font-medium py-3.5 rounded-xl shadow-lg shadow-blue-600/10 active:scale-[0.99] transition-all text-sm tracking-wide disabled:bg-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed disabled:shadow-none">
+                            Sign In
+                        </button>
+
+                        <div class="text-center text-xs text-slate-500 pt-1 select-none">
+                            Don't have an account? 
+                            <a href="#" class="text-[#00df9a]/90 hover:text-[#00df9a] font-medium ml-1 transition-colors hover:underline">
+                                Register here
+                            </a>
+                        </div>
+                        
+                        <div class="relative flex py-1 items-center select-none">
+                            <div class="flex-grow border-t border-slate-800/40"></div>
+                            <span class="flex-shrink mx-4 text-slate-700 text-[10px] font-bold uppercase tracking-widest">or continue with</span>
+                            <div class="flex-grow border-t border-slate-800/40"></div>
+                        </div>
+
+                        <button type="button" class="w-full bg-slate-900/60 hover:bg-slate-800 border border-slate-700/60 text-slate-400 hover:text-white font-medium py-3.5 rounded-xl transition-all duration-150 text-sm flex items-center justify-center space-x-2 shadow-sm shadow-black/10">
+                            <i class="fa-solid fa-fingerprint text-slate-500 text-base"></i>
+                            <span>Single Sign-On (SSO)</span>
+                        </button>
+                    </div>
+
+                    <div class="text-center text-[11px] text-slate-600 flex items-center justify-center space-x-2 pt-5 border-t border-slate-900/60 select-none">
+                        <i class="fa-solid fa-lock text-[10px] text-slate-700"></i>
+                        <span class="font-light tracking-wide">Your connection is secure and encrypted</span>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let attemptsLeft = 5;
+        let selectedRole = "Admin";
+        const buttons = document.querySelectorAll('.role-btn');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (attemptsLeft <= 0) return; 
+                buttons.forEach(b => {
+                    b.classList.remove('bg-blue-950/60', 'text-blue-400', 'border-blue-700/60', 'font-medium', 'shadow-inner');
+                    b.classList.add('text-slate-400', 'border-transparent');
+                });
+                btn.classList.remove('text-slate-400', 'border-transparent');
+                btn.classList.add('bg-blue-950/60', 'text-blue-400', 'border-blue-700/60', 'font-medium', 'shadow-inner');
+                
+                selectedRole = btn.getAttribute('data-role');
+            });
+        });
+
+        // Password eye visibility toggler
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.querySelector('i').classList.toggle('fa-eye');
+            togglePassword.querySelector('i').classList.toggle('fa-eye-slash');
+        });
+
+        // SIGN IN FORM CAPTURE
+        const loginForm = document.getElementById('loginForm');
+        const signInBtn = document.getElementById('signInBtn');
+        const userIdInput = document.getElementById('userId');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const username = userIdInput.value.trim();
+            const password = passwordInput.value;
+
+            if (username === "admin" && password === "admin123") {
+                Swal.fire({
+                    title: 'Access Granted',
+                    html: `Welcome back Authorized ${selectedRole}! Connecting core analytics...`,
+                    icon: 'success',
+                    background: '#0b132b',
+                    color: '#f8fafc',
+                    confirmButtonColor: '#1d4ed8',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+                attemptsLeft = 5; 
+            } else {
+                attemptsLeft--;
+
+                if (attemptsLeft > 0) {
+                    Swal.fire({
+                        title: 'Invalid Credentials',
+                        html: `The username or password is incorrect.<br><b class="text-rose-400">Remaining Attempts: ${attemptsLeft}</b>`,
+                        icon: 'warning',
+                        background: '#0b132b',
+                        color: '#f8fafc',
+                        confirmButtonColor: '#ef4444'
+                    });
+                } else {
+                    // TERMINAL SECURITY LOCKDOWN TRIGGER WITH COOLDOWN COUNTDOWN
+                    let timerInterval;
+                    let cooldownTime = 60; // Seconds count config
+
+                    Swal.fire({
+                        title: 'Access Blocked',
+                        html: `Too many failed attempts. Security lockdown active.<br>Please try again in <b id="countdown" class="text-rose-400">${cooldownTime}</b> seconds.`,
+                        icon: 'error',
+                        background: '#0b132b',
+                        color: '#f8fafc',
+                        showConfirmButton: false,
+                        // CRITICAL PROTECTION FIXED: Block Esc and Outside Clicks bypass loop holes
+                        allowEscapeKey: false,
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            // Instant layout lockdown execution
+                            userIdInput.disabled = true;
+                            passwordInput.disabled = true;
+                            signInBtn.disabled = true;
+                            buttons.forEach(b => b.disabled = true);
+
+                            const countdownEl = Swal.getHtmlContainer().querySelector('#countdown');
+                            timerInterval = setInterval(() => {
+                                cooldownTime--;
+                                countdownEl.textContent = cooldownTime;
+                                
+                                if (cooldownTime <= 0) {
+                                    clearInterval(timerInterval);
+                                    Swal.close();
+                                }
+                            }, 1000);
+                        }
+                    }).then(() => {
+                        // Triggers uniquely after countdown ends natively 
+                        attemptsLeft = 5;
+                        userIdInput.disabled = false;
+                        passwordInput.disabled = false;
+                        signInBtn.disabled = false;
+                        buttons.forEach(b => b.disabled = false);
+                        
+                        userIdInput.value = "";
+                        passwordInput.value = "";
+
+                        Swal.fire({
+                            title: 'Terminal Unlocked',
+                            text: 'You can now attempt to sign in again.',
+                            icon: 'info',
+                            background: '#0b132b',
+                            color: '#f8fafc',
+                            confirmButtonColor: '#1d4ed8'
+                        });
+                    });
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
